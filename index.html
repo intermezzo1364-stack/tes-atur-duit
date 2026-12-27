@@ -16,7 +16,6 @@
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-emerald-500/30">
-  <!-- Header -->
   <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-slate-800/80">
     <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
@@ -29,10 +28,10 @@
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button id="btn-export-json" title="Export Backup JSON" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 flex items-center gap-1.5">
+        <button type="button" id="btn-export-json" title="Export Backup JSON" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 flex items-center gap-1.5">
           <i class="fa-solid fa-download"></i><span class="hidden sm:inline">Backup</span>
         </button>
-        <button id="btn-open-settings" title="Pengaturan" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center">
+        <button type="button" id="btn-open-settings" title="Pengaturan" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center">
           <i class="fa-solid fa-gear"></i>
         </button>
       </div>
@@ -40,7 +39,6 @@
   </header>
 
   <main class="max-w-3xl mx-auto px-4 py-5 space-y-5">
-    <!-- RINGKASAN -->
     <section id="tab-ringkas" class="tab-panel space-y-4">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
@@ -66,13 +64,12 @@
           <p class="text-sm font-semibold">Pemasukan Terpisah (Freelance / Tabungan)</p>
           <p id="kpi-separate-income" class="text-xs text-emerald-400 mt-0.5">Rp 0 (tidak mencampur saldo utama)</p>
         </div>
-        <button id="btn-quick-add" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm flex items-center gap-2">
+        <button type="button" id="btn-quick-add" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm flex items-center gap-2">
           <i class="fa-solid fa-plus"></i> Catat Transaksi
         </button>
       </div>
     </section>
 
-    <!-- POS -->
     <section id="tab-pos" class="tab-panel hidden space-y-4">
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -84,7 +81,7 @@
             <option value="percent">Bagi Otomatis: Persentase Aman</option>
             <option value="hybrid">Bagi Otomatis: Hybrid Harian</option>
           </select>
-          <button id="btn-auto-split" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs">
+          <button type="button" id="btn-auto-split" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs">
             Terapkan
           </button>
         </div>
@@ -92,15 +89,13 @@
       <div id="pos-list" class="grid sm:grid-cols-2 gap-3"></div>
     </section>
 
-    <!-- SYNC / IMPORT -->
     <section id="tab-sync" class="tab-panel hidden space-y-4">
       <div class="flex gap-2 bg-slate-900 p-1.5 rounded-2xl border border-slate-800">
-        <button data-subtab="pdf" class="subtab-btn flex-1 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950">e-Statement PDF / Teks</button>
-        <button data-subtab="sheet" class="subtab-btn flex-1 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800">CSV / Excel</button>
-        <button data-subtab="email" class="subtab-btn flex-1 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800">Gmail Sync (Opsional)</button>
+        <button type="button" data-subtab="pdf" class="subtab-btn flex-1 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950">e-Statement PDF / Teks</button>
+        <button type="button" data-subtab="sheet" class="subtab-btn flex-1 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800">CSV / Excel</button>
+        <button type="button" data-subtab="email" class="subtab-btn flex-1 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800">Gmail Sync (Opsional)</button>
       </div>
 
-      <!-- PDF / Teks -->
       <div id="subtab-pdf" class="subtab-panel bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -113,12 +108,11 @@
           </label>
         </div>
         <textarea id="raw-statement-text" rows="5" placeholder="Teks mentah PDF e-Statement Mandiri akan muncul di sini atau bisa ditempel langsung..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-slate-200"></textarea>
-        <button id="btn-parse-raw" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold">
+        <button type="button" id="btn-parse-raw" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold">
           Parse Ulang Teks PDF
         </button>
       </div>
 
-      <!-- CSV / Excel -->
       <div id="subtab-sheet" class="subtab-panel hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
         <h3 class="text-sm font-bold">Import CSV / Excel (.xlsx, .xls)</h3>
         <p class="text-xs text-slate-400">Jika file Excel diproteksi password, simpan ulang tanpa password atau export ke CSV.</p>
@@ -126,7 +120,6 @@
         <p id="sheet-status" class="text-xs text-amber-400"></p>
       </div>
 
-      <!-- Gmail Sync -->
       <div id="subtab-email" class="subtab-panel hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold">Gmail Sync (Manual Trigger • Local-First)</h3>
@@ -138,16 +131,15 @@
           <input id="gmail-token" type="password" placeholder="Secret Token" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs" />
         </div>
         <div class="flex flex-wrap gap-2">
-          <button id="btn-sync-gmail" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs">
+          <button type="button" id="btn-sync-gmail" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs">
             Sync Sekarang
           </button>
-          <button id="btn-copy-codegs" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold">
+          <button type="button" id="btn-copy-codegs" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold">
             Salin Template Code.gs
           </button>
         </div>
       </div>
 
-      <!-- Unified Preview (Grouped Per Day + Empty-Day Detection) -->
       <div id="preview-box" class="hidden bg-slate-900 border border-emerald-500/40 rounded-2xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -155,15 +147,14 @@
             <p id="preview-meta" class="text-xs text-slate-400"></p>
           </div>
           <div class="flex gap-2">
-            <button id="btn-cancel-preview" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs">Batal</button>
-            <button id="btn-apply-preview" class="px-4 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-semibold text-xs">Terapkan Terpilih</button>
+            <button type="button" id="btn-cancel-preview" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs">Batal</button>
+            <button type="button" id="btn-apply-preview" class="px-4 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-semibold text-xs">Terapkan Terpilih</button>
           </div>
         </div>
         <div id="preview-days" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
       </div>
     </section>
 
-    <!-- RIWAYAT -->
     <section id="tab-riwayat" class="tab-panel hidden space-y-3">
       <div class="flex items-center justify-between">
         <h2 class="text-sm font-bold">Riwayat Transaksi</h2>
@@ -176,25 +167,23 @@
     </section>
   </main>
 
-  <!-- Bottom Nav -->
   <nav class="fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur border-t border-slate-800" style="padding-bottom: var(--safe-bottom)">
     <div class="max-w-3xl mx-auto grid grid-cols-4 text-center">
-      <button data-tab="ringkas" class="nav-btn py-2.5 text-xs font-semibold text-emerald-400 flex flex-col items-center gap-1">
+      <button type="button" data-tab="ringkas" class="nav-btn py-2.5 text-xs font-semibold text-emerald-400 flex flex-col items-center gap-1">
         <i class="fa-solid fa-chart-pie"></i>Ringkas
       </button>
-      <button data-tab="pos" class="nav-btn py-2.5 text-xs font-semibold text-slate-400 flex flex-col items-center gap-1">
+      <button type="button" data-tab="pos" class="nav-btn py-2.5 text-xs font-semibold text-slate-400 flex flex-col items-center gap-1">
         <i class="fa-solid fa-layer-group"></i>Pos
       </button>
-      <button data-tab="sync" class="nav-btn py-2.5 text-xs font-semibold text-slate-400 flex flex-col items-center gap-1">
+      <button type="button" data-tab="sync" class="nav-btn py-2.5 text-xs font-semibold text-slate-400 flex flex-col items-center gap-1">
         <i class="fa-solid fa-rotate"></i>Sync
       </button>
-      <button data-tab="riwayat" class="nav-btn py-2.5 text-xs font-semibold text-slate-400 flex flex-col items-center gap-1">
+      <button type="button" data-tab="riwayat" class="nav-btn py-2.5 text-xs font-semibold text-slate-400 flex flex-col items-center gap-1">
         <i class="fa-solid fa-clock-rotate-left"></i>Riwayat
       </button>
     </div>
   </nav>
 
-  <!-- Modal Pengaturan -->
   <div id="modal-settings" class="hidden pointer-events-none fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-5 space-y-3">
       <h3 class="text-sm font-bold">Pengaturan Periode & Saldo Awal</h3>
@@ -213,13 +202,12 @@
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
-        <button id="btn-close-settings" class="px-3.5 py-2 rounded-xl bg-slate-800 text-xs">Tutup</button>
-        <button id="btn-save-settings" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-semibold text-xs">Simpan</button>
+        <button type="button" id="btn-close-settings" class="px-3.5 py-2 rounded-xl bg-slate-800 text-xs">Tutup</button>
+        <button type="button" id="btn-save-settings" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-semibold text-xs">Simpan</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal Catat Manual -->
   <div id="modal-tx" class="hidden pointer-events-none fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-5 space-y-3">
       <h3 class="text-sm font-bold">Catat Transaksi</h3>
@@ -235,8 +223,8 @@
         <input id="tx-note" type="text" placeholder="Keterangan" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2" />
       </div>
       <div class="flex justify-end gap-2 pt-2">
-        <button id="btn-close-tx" class="px-3.5 py-2 rounded-xl bg-slate-800 text-xs">Batal</button>
-        <button id="btn-save-tx" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-semibold text-xs">Simpan</button>
+        <button type="button" id="btn-close-tx" class="px-3.5 py-2 rounded-xl bg-slate-800 text-xs">Batal</button>
+        <button type="button" id="btn-save-tx" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-semibold text-xs">Simpan</button>
       </div>
     </div>
   </div>
@@ -265,6 +253,7 @@
     }
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
     const fmtIDR = (n) => 'Rp ' + Math.round(Number(n || 0)).toLocaleString('id-ID');
+    const makeId = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + '-' + Math.random().toString(16).slice(2));
 
     function openModal(id) { const el = document.getElementById(id); el.classList.remove('hidden', 'pointer-events-none'); }
     function closeModal(id) { const el = document.getElementById(id); el.classList.add('hidden', 'pointer-events-none'); }
@@ -273,9 +262,7 @@
       if (typeof raw === 'number') return raw;
       const cleaned = String(raw || '').replace(/[^\d,.-]/g, '').trim();
       if (!cleaned) return NaN;
-      if (cleaned.includes(',')) {
-        return Number(cleaned.replace(/\./g, '').replace(',', '.'));
-      }
+      if (cleaned.includes(',')) return Number(cleaned.replace(/\./g, '').replace(',', '.'));
       return Number(cleaned.replace(/\./g, ''));
     }
 
@@ -289,9 +276,7 @@
 
     function classifyRemark(remark) {
       const u = String(remark || '').toUpperCase();
-      if (u.includes('SEABANK') && (u.includes('MUHAMMAD DAFFA') || u.includes('901375262793'))) {
-        return { skip: true, category: 'Tabungan (SeaBank)' };
-      }
+      if (u.includes('SEABANK') && (u.includes('MUHAMMAD DAFFA') || u.includes('901375262793'))) return { skip: true, category: 'Tabungan (SeaBank)' };
       if (u.includes('SRI WURYANI')) return { skip: false, category: 'Kos' };
       if (u.includes('ELI SUSANTI')) return { skip: false, category: 'Ibu / Keluarga' };
       if (u.includes('PLN') || u.includes('XL') || u.includes('SPAYLATER') || u.includes('ADMIN')) return { skip: false, category: 'Tagihan & utilitas' };
@@ -304,13 +289,12 @@
       return String(text || '')
         .replace(/Menara Mandiri 1[\s\S]*?Mandiri Call 14000/gi, ' ')
         .replace(/PT Bank Mandiri[\s\S]*?LPS\)/gi, ' ')
-        .replace(/(No|Date|Tanggal|Saldo|Balance|Nominal|Amount|Keterangan|Remarks|e-Statement|Tabungan NOW IDR)/gi, ' ')
-        .replace(/\d+\s+of\s+\d+/gi, ' ')
+        .replace(/\b(No|Date|Tanggal|Saldo|Balance|Nominal|Amount|Keterangan|Remarks|e-Statement|Tabungan NOW IDR)\b/gi, ' ')
+        .replace(/\b\d+\s+of\s+\d+\b/gi, ' ')
         .replace(/\s+/g, ' ')
         .trim();
     }
 
-    // Anchor-Slicing Parser for Mandiri e-Statement (flattened or multi-line)
     function parseMandiriStatementText(rawText) {
       const text = String(rawText || '').replace(/\s+/g, ' ');
       const anchorRegex = /(\d[\d.]*,\d{2})\s+(\d{1,4})\s+([+-]\d[\d.]*,\d{2})\s+(\d{2}:\d{2}:\d{2}\s+WIB)\s+(\d{2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{4})/gi;
@@ -323,40 +307,18 @@
         const start = m.index;
         const remark = cleanMandiriRemark(text.slice(lastEnd, start));
         lastEnd = start + m[0].length;
-
         const signedAmount = parseIndonesianAmount(m[3]);
         const date = toIsoDate(m[5]);
         const time = m[4].trim();
         if (!Number.isFinite(signedAmount) || signedAmount === 0) continue;
 
         if (signedAmount > 0) {
-          if (signedAmount < 100000) {
-            skippedSmallCredits++;
-            continue;
-          }
-          items.push({
-            id: crypto.randomUUID(),
-            date,
-            time,
-            type: 'credit',
-            amount: signedAmount,
-            category: 'Pemasukan',
-            note: remark || 'Dana Masuk',
-            incomeAction: 'separate'
-          });
+          if (signedAmount < 100000) { skippedSmallCredits++; continue; }
+          items.push({ id: makeId(), date, time, type: 'credit', amount: signedAmount, category: 'Pemasukan', note: remark || 'Dana Masuk', incomeAction: 'separate' });
         } else {
-          const absAmount = Math.abs(signedAmount);
           const rule = classifyRemark(remark);
           if (rule.skip) continue;
-          items.push({
-            id: crypto.randomUUID(),
-            date,
-            time,
-            type: 'debit',
-            amount: absAmount,
-            category: rule.category,
-            note: remark || 'Transaksi Mandiri'
-          });
+          items.push({ id: makeId(), date, time, type: 'debit', amount: Math.abs(signedAmount), category: rule.category, note: remark || 'Transaksi Mandiri' });
         }
       }
       return { items, skippedSmallCredits };
@@ -364,20 +326,12 @@
 
     function buildDayGroups(items, skippedSmallCredits = 0) {
       const existingByDate = {};
-      for (const t of state.txs) {
-        existingByDate[t.date] = (existingByDate[t.date] || 0) + 1;
-      }
+      for (const t of state.txs) existingByDate[t.date] = (existingByDate[t.date] || 0) + 1;
       const map = new Map();
       for (const item of items) {
         if (!map.has(item.date)) {
           const existingCount = existingByDate[item.date] || 0;
-          map.set(item.date, {
-            date: item.date,
-            existingCount,
-            isEmptyDay: existingCount === 0,
-            checked: existingCount === 0, // Auto-check empty days only
-            items: []
-          });
+          map.set(item.date, { date: item.date, existingCount, isEmptyDay: existingCount === 0, checked: existingCount === 0, items: [] });
         }
         map.get(item.date).items.push(item);
       }
@@ -390,13 +344,12 @@
       const box = document.getElementById('preview-box');
       const container = document.getElementById('preview-days');
       const meta = document.getElementById('preview-meta');
+      box.classList.remove('hidden');
       if (!previewGroups.length) {
-        box.classList.remove('hidden');
         meta.textContent = `0 transaksi valid • ${previewSkippedSmallCredits} pemasukan < Rp 100.000 dilewati`;
         container.innerHTML = '<p class="text-xs text-slate-400">Tidak ada transaksi valid yang terbaca.</p>';
         return;
       }
-      box.classList.remove('hidden');
       const totalItems = previewGroups.reduce((s, g) => s + g.items.length, 0);
       const emptyDays = previewGroups.filter(g => g.isEmptyDay).length;
       meta.textContent = `${totalItems} transaksi dalam ${previewGroups.length} hari (${emptyDays} hari kosong tercentang otomatis) • ${previewSkippedSmallCredits} masuk < Rp 100.000 dilewati`;
@@ -421,9 +374,7 @@
                   <p class="text-[11px] text-slate-400">${it.type === 'credit' ? 'Masuk ≥ 100rb' : it.category}</p>
                 </div>
                 <div class="flex items-center gap-2">
-                  <span class="font-semibold ${it.type === 'credit' ? 'text-emerald-400' : 'text-rose-400'}">
-                    ${it.type === 'credit' ? '+' : '-'}${fmtIDR(it.amount)}
-                  </span>
+                  <span class="font-semibold ${it.type === 'credit' ? 'text-emerald-400' : 'text-rose-400'}">${it.type === 'credit' ? '+' : '-'}${fmtIDR(it.amount)}</span>
                   ${it.type === 'credit' ? `
                     <select data-gi="${gi}" data-ii="${ii}" class="income-action bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px]">
                       <option value="ignore" ${it.incomeAction === 'ignore' ? 'selected' : ''}>Abaikan</option>
@@ -438,16 +389,8 @@
         </div>
       `).join('');
 
-      container.querySelectorAll('.day-check').forEach(cb => {
-        cb.addEventListener('change', () => {
-          previewGroups[Number(cb.dataset.dayIdx)].checked = cb.checked;
-        });
-      });
-      container.querySelectorAll('.income-action').forEach(sel => {
-        sel.addEventListener('change', () => {
-          previewGroups[Number(sel.dataset.gi)].items[Number(sel.dataset.ii)].incomeAction = sel.value;
-        });
-      });
+      container.querySelectorAll('.day-check').forEach(cb => cb.addEventListener('change', () => { previewGroups[Number(cb.dataset.dayIdx)].checked = cb.checked; }));
+      container.querySelectorAll('.income-action').forEach(sel => sel.addEventListener('change', () => { previewGroups[Number(sel.dataset.gi)].items[Number(sel.dataset.ii)].incomeAction = sel.value; }));
     }
 
     function applyPreview() {
@@ -476,123 +419,83 @@
     function renderAll() {
       const { initialBalance, startDate, endDate } = state.config;
       document.getElementById('period-label').textContent = `${startDate} – ${endDate} • Local-Only`;
-
       const spentByCat = {};
       DEFAULT_CATEGORIES.forEach(c => spentByCat[c] = 0);
-      let totalSpent = 0;
-      let separateIncome = 0;
+      let totalSpent = 0, separateIncome = 0;
       for (const t of state.txs) {
-        if (t.type === 'debit') {
-          totalSpent += Number(t.amount || 0);
-          spentByCat[t.category] = (spentByCat[t.category] || 0) + Number(t.amount || 0);
-        } else if (t.type === 'credit_separate') {
-          separateIncome += Number(t.amount || 0);
-        }
+        if (t.type === 'debit') { totalSpent += Number(t.amount || 0); spentByCat[t.category] = (spentByCat[t.category] || 0) + Number(t.amount || 0); }
+        else if (t.type === 'credit_separate') { separateIncome += Number(t.amount || 0); }
       }
       const remaining = Number(initialBalance || 0) - totalSpent;
       const daysLeft = Math.max(1, Math.ceil((new Date(endDate) - new Date()) / 86400000));
-      const daily = Math.max(0, remaining / daysLeft);
-
       document.getElementById('kpi-initial').textContent = fmtIDR(initialBalance);
       document.getElementById('kpi-spent').textContent = fmtIDR(totalSpent);
       document.getElementById('kpi-remaining').textContent = fmtIDR(remaining);
-      document.getElementById('kpi-daily').textContent = fmtIDR(daily);
+      document.getElementById('kpi-daily').textContent = fmtIDR(Math.max(0, remaining / daysLeft));
       document.getElementById('kpi-separate-income').textContent = `${fmtIDR(separateIncome)} (tidak mencampur saldo utama)`;
 
       document.getElementById('pos-list').innerHTML = DEFAULT_CATEGORIES.map(cat => {
-        const budget = Number(state.budgets[cat] || 0);
-        const spent = Number(spentByCat[cat] || 0);
-        const sisa = budget - spent;
-        return `
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-sm font-bold">${cat}</span>
-              <span class="text-xs px-2 py-0.5 rounded-full ${sisa >= 0 ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}">Sisa ${fmtIDR(sisa)}</span>
-            </div>
-            <p class="text-xs text-slate-400">Terpakai ${fmtIDR(spent)} / Anggaran ${fmtIDR(budget)}</p>
-          </div>
-        `;
+        const budget = Number(state.budgets[cat] || 0), spent = Number(spentByCat[cat] || 0), sisa = budget - spent;
+        return `<div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-1.5">
+          <div class="flex items-center justify-between"><span class="text-sm font-bold">${cat}</span><span class="text-xs px-2 py-0.5 rounded-full ${sisa >= 0 ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}">Sisa ${fmtIDR(sisa)}</span></div>
+          <p class="text-xs text-slate-400">Terpakai ${fmtIDR(spent)} / Anggaran ${fmtIDR(budget)}</p>
+        </div>`;
       }).join('');
 
       const sorted = [...state.txs].sort((a, b) => b.date.localeCompare(a.date));
       document.getElementById('tx-list').innerHTML = sorted.length ? sorted.map(t => `
         <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-3 text-xs">
-          <div class="min-w-0">
-            <p class="font-semibold truncate">${t.note}</p>
-            <p class="text-slate-400">${t.date} • ${t.category || t.type}</p>
-          </div>
-          <span class="font-bold shrink-0 ${t.type === 'debit' ? 'text-rose-400' : 'text-emerald-400'}">
-            ${t.type === 'debit' ? '-' : '+'}${fmtIDR(t.amount)}
-          </span>
-        </div>
-      `).join('') : '<p class="text-xs text-slate-400">Belum ada transaksi lokal.</p>';
-
+          <div class="min-w-0"><p class="font-semibold truncate">${t.note}</p><p class="text-slate-400">${t.date} • ${t.category || t.type}</p></div>
+          <span class="font-bold shrink-0 ${t.type === 'debit' ? 'text-rose-400' : 'text-emerald-400'}">${t.type === 'debit' ? '-' : '+'}${fmtIDR(t.amount)}</span>
+        </div>`).join('') : '<p class="text-xs text-slate-400">Belum ada transaksi lokal.</p>';
       document.getElementById('tx-cat').innerHTML = DEFAULT_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
     }
 
-    // Navigation
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const tab = btn.dataset.tab;
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-        document.getElementById('tab-' + tab).classList.remove('hidden');
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.replace('text-emerald-400', 'text-slate-400'));
-        btn.classList.replace('text-slate-400', 'text-emerald-400');
-      });
-    });
-    document.querySelectorAll('.subtab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const sub = btn.dataset.subtab;
-        document.querySelectorAll('.subtab-panel').forEach(p => p.classList.add('hidden'));
-        document.getElementById('subtab-' + sub).classList.remove('hidden');
-        document.querySelectorAll('.subtab-btn').forEach(b => {
-          b.classList.remove('bg-emerald-500', 'text-slate-950');
-          b.classList.add('text-slate-300');
-        });
-        btn.classList.add('bg-emerald-500', 'text-slate-950');
-        btn.classList.remove('text-slate-300');
-      });
-    });
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => { b.classList.remove('text-emerald-400'); b.classList.add('text-slate-400'); });
+      btn.classList.remove('text-slate-400'); btn.classList.add('text-emerald-400');
+    }));
 
-    // PDF upload
-    if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    }
+    document.querySelectorAll('.subtab-btn').forEach(btn => btn.addEventListener('click', () => {
+      const sub = btn.dataset.subtab;
+      document.querySelectorAll('.subtab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('subtab-' + sub).classList.remove('hidden');
+      document.querySelectorAll('.subtab-btn').forEach(b => { b.classList.remove('bg-emerald-500', 'text-slate-950'); b.classList.add('text-slate-300'); });
+      btn.classList.add('bg-emerald-500', 'text-slate-950'); btn.classList.remove('text-slate-300');
+    }));
+
+    if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     document.getElementById('file-pdf').addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      const buf = await file.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
       let fullText = '';
       for (let p = 1; p <= pdf.numPages; p++) {
         const page = await pdf.getPage(p);
         const content = await page.getTextContent();
-        fullText += content.items.map(i => i.str).join(' ') + '
-';
+        fullText += content.items.map(i => i.str).join(' ') + '\n';
       }
       document.getElementById('raw-statement-text').value = fullText;
       const parsed = parseMandiriStatementText(fullText);
       buildDayGroups(parsed.items, parsed.skippedSmallCredits);
     });
     document.getElementById('btn-parse-raw').addEventListener('click', () => {
-      const raw = document.getElementById('raw-statement-text').value;
-      const parsed = parseMandiriStatementText(raw);
+      const parsed = parseMandiriStatementText(document.getElementById('raw-statement-text').value);
       buildDayGroups(parsed.items, parsed.skippedSmallCredits);
     });
 
-    // Excel / CSV upload
     document.getElementById('file-sheet').addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       const status = document.getElementById('sheet-status');
       if (!file) return;
       status.textContent = '';
       try {
-        const buf = await file.arrayBuffer();
-        const wb = XLSX.read(buf, { type: 'array' });
-        const ws = wb.Sheets[wb.SheetNames[0]];
-        const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
-        const items = [];
-        let skippedSmall = 0;
+        const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
+        const items = []; let skippedSmall = 0;
         for (const r of rows) {
           if (!r || r.length < 2) continue;
           const desc = String(r.join(' '));
@@ -602,116 +505,45 @@
           if (!Number.isFinite(amt) || amt === 0) continue;
           const dateCell = String(r[0] || '').trim();
           const date = /^\d{4}-\d{2}-\d{2}$/.test(dateCell) ? dateCell : toIsoDate(dateCell);
-          if (amt > 0) {
-            if (amt < 100000) { skippedSmall++; continue; }
-            items.push({ id: crypto.randomUUID(), date, type: 'credit', amount: amt, category: 'Pemasukan', note: desc.slice(0, 80), incomeAction: 'separate' });
-          } else {
-            const rule = classifyRemark(desc);
-            if (rule.skip) continue;
-            items.push({ id: crypto.randomUUID(), date, type: 'debit', amount: Math.abs(amt), category: rule.category, note: desc.slice(0, 80) });
-          }
+          if (amt > 0) { if (amt < 100000) { skippedSmall++; continue; } items.push({ id: makeId(), date, type: 'credit', amount: amt, category: 'Pemasukan', note: desc.slice(0, 80), incomeAction: 'separate' }); }
+          else { const rule = classifyRemark(desc); if (rule.skip) continue; items.push({ id: makeId(), date, type: 'debit', amount: Math.abs(amt), category: rule.category, note: desc.slice(0, 80) }); }
         }
         buildDayGroups(items, skippedSmall);
       } catch (err) {
         const msg = String(err?.message || err || '');
-        status.textContent = msg.toLowerCase().includes('password')
-          ? 'File Excel diproteksi password. Simpan ulang tanpa password atau export ke CSV.'
-          : 'Gagal membaca file: ' + msg;
+        status.textContent = msg.toLowerCase().includes('password') ? 'File Excel diproteksi password. Simpan ulang tanpa password atau export ke CSV.' : 'Gagal membaca file: ' + msg;
       }
     });
 
-    // Gmail Sync (manual trigger)
-    const CODE_GS_TEMPLATE = `function doGet(e) {
-  const SECRET = 'GANTI_TOKEN_KAMU';
-  if ((e.parameter.token || '') !== SECRET) {
-    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Unauthorized' })).setMimeType(ContentService.MimeType.JSON);
-  }
-  const threads = GmailApp.search('label:keuangan newer_than:30d');
-  const items = [];
-  for (const th of threads) {
-    for (const msg of th.getMessages()) {
-      const body = msg.getPlainBody();
-      const amtMatch = body.match(/(?:Rp\s*)?([\d.]+(?:,\d{2})?)/i);
-      if (!amtMatch) continue;
-      const amt = Number(amtMatch[1].replace(/\./g, '').replace(',', '.'));
-      const isCredit = /(diterima|masuk|kredit|payroll|gaji)/i.test(body);
-      if (isCredit && amt < 100000) continue;
-      items.push({
-        date: Utilities.formatDate(msg.getDate(), Session.getScriptTimeZone(), 'yyyy-MM-dd'),
-        type: isCredit ? 'credit' : 'debit',
-        amount: amt,
-        note: msg.getSubject() || 'Email Bank'
-      });
-    }
-  }
-  return ContentService.createTextOutput(JSON.stringify({ ok: true, items })).setMimeType(ContentService.MimeType.JSON);
-}`;
-
-    document.getElementById('btn-copy-codegs').addEventListener('click', async () => {
-      await navigator.clipboard?.writeText(CODE_GS_TEMPLATE);
-      alert('Template Code.gs disalin ke clipboard.');
-    });
-
+    const CODE_GS_TEMPLATE = 'function doGet(e){return ContentService.createTextOutput(JSON.stringify({ok:true,items:[]})).setMimeType(ContentService.MimeType.JSON);}';
+    document.getElementById('btn-copy-codegs').addEventListener('click', async () => { await navigator.clipboard?.writeText(CODE_GS_TEMPLATE); alert('Template Code.gs disalin.'); });
     document.getElementById('btn-sync-gmail').addEventListener('click', async () => {
-      const url = document.getElementById('gmail-url').value.trim();
-      const token = document.getElementById('gmail-token').value.trim();
-      state.config.gmailUrl = url;
-      state.config.gmailToken = token;
-      saveState();
+      const url = document.getElementById('gmail-url').value.trim(), token = document.getElementById('gmail-token').value.trim();
+      state.config.gmailUrl = url; state.config.gmailToken = token; saveState();
       if (!url) return alert('URL Gmail Sync kosong (mode 100% lokal aktif).');
       try {
-        const res = await fetch(`${url}?token=${encodeURIComponent(token)}`);
-        const data = await res.json();
+        const data = await (await fetch(`${url}?token=${encodeURIComponent(token)}`)).json();
         if (!data.ok) return alert('Sync gagal: ' + (data.error || 'Unknown'));
-        const items = (data.items || []).map(x => ({
-          id: crypto.randomUUID(),
-          date: x.date || new Date().toISOString().slice(0, 10),
-          type: x.type === 'credit' ? 'credit' : 'debit',
-          amount: Number(x.amount || 0),
-          category: x.type === 'credit' ? 'Pemasukan' : classifyRemark(x.note).category,
-          note: x.note || 'Email Bank',
-          incomeAction: 'separate'
-        }));
-        buildDayGroups(items, 0);
-      } catch (err) {
-        alert('Gagal terhubung ke Web App: ' + err.message);
-      }
+        buildDayGroups((data.items || []).map(x => ({ id: makeId(), date: x.date || new Date().toISOString().slice(0, 10), type: x.type === 'credit' ? 'credit' : 'debit', amount: Number(x.amount || 0), category: x.type === 'credit' ? 'Pemasukan' : classifyRemark(x.note).category, note: x.note || 'Email Bank', incomeAction: 'separate' })), 0);
+      } catch (err) { alert('Gagal terhubung ke Web App: ' + err.message); }
     });
 
-    document.getElementById('btn-cancel-preview').addEventListener('click', () => {
-      previewGroups = [];
-      document.getElementById('preview-box').classList.add('hidden');
-    });
+    document.getElementById('btn-cancel-preview').addEventListener('click', () => { previewGroups = []; document.getElementById('preview-box').classList.add('hidden'); });
     document.getElementById('btn-apply-preview').addEventListener('click', applyPreview);
 
-    // Auto-split
     document.getElementById('btn-auto-split').addEventListener('click', () => {
-      const mode = document.getElementById('auto-split-mode').value;
-      const base = Math.max(0, Number(state.config.initialBalance || 0));
+      const mode = document.getElementById('auto-split-mode').value, base = Math.max(0, Number(state.config.initialBalance || 0));
       if (mode === 'percent') {
-        state.budgets = {
-          'Kos': Math.round(base * 0.20),
-          'Ibu / Keluarga': Math.round(base * 0.25),
-          'Makan harian': Math.round(base * 0.25),
-          'Kopi & air': Math.round(base * 0.06),
-          'Transport': Math.round(base * 0.09),
-          'Tagihan & utilitas': Math.round(base * 0.08),
-          'Lainnya': Math.round(base * 0.07)
-        };
+        state.budgets = { 'Kos': Math.round(base * 0.20), 'Ibu / Keluarga': Math.round(base * 0.25), 'Makan harian': Math.round(base * 0.25), 'Kopi & air': Math.round(base * 0.06), 'Transport': Math.round(base * 0.09), 'Tagihan & utilitas': Math.round(base * 0.08), 'Lainnya': Math.round(base * 0.07) };
       } else {
         const days = Math.max(1, Math.ceil((new Date(state.config.endDate) - new Date()) / 86400000));
-        const fixed = (state.budgets['Kos'] || 1200000) + (state.budgets['Ibu / Keluarga'] || 1500000);
-        const dailyPool = Math.max(0, base - fixed);
+        const dailyPool = Math.max(0, base - ((state.budgets['Kos'] || 1200000) + (state.budgets['Ibu / Keluarga'] || 1500000)));
         const perDay = dailyPool / days;
-        state.budgets['Makan harian'] = Math.round(perDay * 0.65);
-        state.budgets['Kopi & air'] = Math.round(perDay * 0.15);
-        state.budgets['Transport'] = Math.round(perDay * 0.20);
+        state.budgets['Makan harian'] = Math.round(perDay * 0.65); state.budgets['Kopi & air'] = Math.round(perDay * 0.15); state.budgets['Transport'] = Math.round(perDay * 0.20);
       }
-      saveState();
-      renderAll();
+      saveState(); renderAll();
     });
 
-    // Settings & Manual Tx
     document.getElementById('btn-open-settings').addEventListener('click', () => {
       document.getElementById('cfg-initial').value = state.config.initialBalance;
       document.getElementById('cfg-start').value = state.config.startDate;
@@ -723,50 +555,29 @@
       state.config.initialBalance = Number(document.getElementById('cfg-initial').value || 0);
       state.config.startDate = document.getElementById('cfg-start').value || state.config.startDate;
       state.config.endDate = document.getElementById('cfg-end').value || state.config.endDate;
-      saveState();
-      closeModal('modal-settings');
-      renderAll();
+      saveState(); closeModal('modal-settings'); renderAll();
     });
 
-    document.getElementById('btn-quick-add').addEventListener('click', () => {
-      document.getElementById('tx-date').value = new Date().toISOString().slice(0, 10);
-      openModal('modal-tx');
-    });
+    document.getElementById('btn-quick-add').addEventListener('click', () => { document.getElementById('tx-date').value = new Date().toISOString().slice(0, 10); openModal('modal-tx'); });
     document.getElementById('btn-close-tx').addEventListener('click', () => closeModal('modal-tx'));
     document.getElementById('btn-save-tx').addEventListener('click', () => {
-      const type = document.getElementById('tx-type').value;
-      const amount = Number(document.getElementById('tx-amount').value || 0);
+      const type = document.getElementById('tx-type').value, amount = Number(document.getElementById('tx-amount').value || 0);
       const date = document.getElementById('tx-date').value || new Date().toISOString().slice(0, 10);
-      const category = document.getElementById('tx-cat').value;
-      const note = document.getElementById('tx-note').value.trim() || 'Catatan Manual';
+      const category = document.getElementById('tx-cat').value, note = document.getElementById('tx-note').value.trim() || 'Catatan Manual';
       if (!amount) return;
-      if (type === 'credit_main') {
-        state.config.initialBalance = Number(state.config.initialBalance || 0) + amount;
-      }
-      state.txs.push({ id: crypto.randomUUID(), type, amount, date, category: type === 'debit' ? category : 'Pemasukan', note });
-      saveState();
-      closeModal('modal-tx');
-      renderAll();
+      if (type === 'credit_main') state.config.initialBalance = Number(state.config.initialBalance || 0) + amount;
+      state.txs.push({ id: makeId(), type, amount, date, category: type === 'debit' ? category : 'Pemasukan', note });
+      saveState(); closeModal('modal-tx'); renderAll();
     });
 
-    // Export / Import Backup JSON
     document.getElementById('btn-export-json').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `atur-duit-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
+      const url = URL.createObjectURL(blob); const a = document.createElement('a');
+      a.href = url; a.download = `atur-duit-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url);
     });
     document.getElementById('file-json').addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const text = await file.text();
-      const parsed = JSON.parse(text);
-      state = { ...defaultState(), ...parsed };
-      saveState();
-      renderAll();
+      const file = e.target.files?.[0]; if (!file) return;
+      state = { ...defaultState(), ...JSON.parse(await file.text()) }; saveState(); renderAll();
     });
 
     document.getElementById('gmail-url').value = state.config.gmailUrl || '';
